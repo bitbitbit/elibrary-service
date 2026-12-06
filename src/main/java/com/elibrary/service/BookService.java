@@ -1,6 +1,7 @@
 package com.elibrary.service;
 
 import com.elibrary.dto.BookResponse;
+import com.elibrary.dto.BookSummaryResponse;
 import com.elibrary.repository.BookRepository;
 import com.elibrary.web.NotFoundException;
 import java.util.List;
@@ -18,8 +19,8 @@ public class BookService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<BookResponse> listBooks() {
-		return bookRepository.findAll().stream().map(BookResponse::from).toList();
+	public List<BookSummaryResponse> listBooks() {
+		return bookRepository.findAll().stream().map(BookSummaryResponse::from).toList();
 	}
 
 	@Transactional(readOnly = true)

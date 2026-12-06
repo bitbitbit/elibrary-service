@@ -25,7 +25,11 @@ class BookApiTest extends PostgresIntegrationTest {
 	void listBooksReturnsSeededCatalog() throws Exception {
 		mockMvc.perform(get("/books"))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$", hasSize(TEST_LIBRARY_SIZE)));
+				.andExpect(jsonPath("$", hasSize(TEST_LIBRARY_SIZE)))
+				.andExpect(jsonPath("$[0].id").exists())
+				.andExpect(jsonPath("$[0].title").exists())
+				.andExpect(jsonPath("$[0].author").doesNotExist())
+				.andExpect(jsonPath("$[0].available").doesNotExist());
 	}
 
 	@Test

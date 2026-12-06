@@ -1,6 +1,7 @@
 package com.elibrary.controller;
 
 import com.elibrary.dto.BookResponse;
+import com.elibrary.dto.BookSummaryResponse;
 import com.elibrary.service.BookService;
 import java.util.List;
 import java.util.UUID;
@@ -20,7 +21,7 @@ public class BookController {
 	}
 
 	@GetMapping
-	public List<BookResponse> listBooks() {
+	public List<BookSummaryResponse> listBooks() {
 		return bookService.listBooks();
 	}
 
