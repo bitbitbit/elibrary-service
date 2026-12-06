@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: elibrary-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:elibrary}
+    username: ${DB_USER:elibrary}
+    password: ${DB_PASSWORD:elibrary}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true

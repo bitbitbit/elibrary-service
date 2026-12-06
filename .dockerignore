@@ -1,0 +1,8 @@
+.git
+.idea
+.gradle
+build
+README.md
+readme_cursor.md
+*.iml
+.DS_Store
